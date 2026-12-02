@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
+Four derivative-free optimisers, among them `dfo-ls` for the fidelity's least-squares form, a Rabi map, and an
+interface in SI units.
+
 ### Added
 
 - `dfo-ls`, a derivative-free Gauss–Newton trust-region optimiser for least squares after Cartis, Fiala, Marteau
@@ -21,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An "Initial directions" row in the interface when `dfo-ls` is selected.
 - Three derivative-free optimisers: `nelder-mead`, the downhill simplex method; `spsa`, simultaneous
   perturbation stochastic approximation with step-size calibration and blocking; and `cma-es`, the covariance
-  matrix adaptation evolution strategy.  All five derivative-free optimisers now share one box on the
+  matrix adaptation evolution strategy.  All six derivative-free optimisers now share one box on the
   parameters and one per-evaluation progress report.
 - `Analysis::rabi_maps` and a Rabi map tab in the interface, for runs with a Rabi spread and more than one Rabi
   snapshot: the final `<X>`, `<Y>` or `<Z>` per qubit over offset and Rabi frequency, on a blue-white-red scale,
@@ -50,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `RunControl` carries the run's `seed`, which `spsa` and `cma-es` draw from so that a seeded run repeats
   exactly.  Deterministic optimisers ignore it.  This is a breaking change for anything constructing
   `RunControl` directly.
+- `Optimization` has an `optimizer_options` field, which holds `dfo-ls`'s `ndirs_initial`.  This is a breaking
+  change for anything constructing `Optimization` directly, which now has to set it, usually to `None`.
+  Configurations without the key read as before, and one without options is written without it.
+- `Analysis` has a `rabi_maps` field and `Derivatives` a `Residuals` variant.  These are breaking changes for
+  anything constructing `Analysis` directly or matching on `Derivatives` exhaustively.  An analysis saved without
+  `rabi_maps` reads as having none.
 
 ### Removed
 
@@ -124,6 +135,7 @@ First release of the Rust port of ctrl-freeq 0.3.0.
   convergence, pulse, dynamics and excitation-profile plots, results JSON and waveform CSV export.  The browser
   build runs the optimisation in a Web Worker.
 
-[unreleased]: https://github.com/mforoozandeh/Rusty-ctrl-freeq/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/mforoozandeh/Rusty-ctrl-freeq/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mforoozandeh/Rusty-ctrl-freeq/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mforoozandeh/Rusty-ctrl-freeq/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mforoozandeh/Rusty-ctrl-freeq/releases/tag/v0.1.0

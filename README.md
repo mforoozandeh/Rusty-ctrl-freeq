@@ -36,7 +36,7 @@ Differences from the Python package are listed in [DEVIATIONS.md](DEVIATIONS.md)
 
 ```toml
 [dependencies]
-ctrl-freeq = "0.2"
+ctrl-freeq = "0.3"
 ```
 
 ```rust

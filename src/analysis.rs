@@ -43,7 +43,9 @@ pub struct Analysis {
     pub dynamics: Vec<Dynamics>,
     /// One per initial state.
     pub profiles: Vec<ExcitationProfile>,
-    /// One per initial state when the run drew more than one set of Rabi frequencies; otherwise none.
+    /// One per initial state when the run drew more than one set of Rabi frequencies; otherwise none.  Absent from
+    /// analyses saved before 0.3.0, which read as having none.
+    #[serde(default)]
     pub rabi_maps: Vec<RabiMap>,
 }
 
@@ -650,6 +652,18 @@ mod tests {
         let m = &maps[0];
         assert_eq!((m.offsets_hz[0].len(), m.scales.len()), (MAP_POINTS, MAP_POINTS));
         assert!(m.xyz[0].iter().all(|v| v.len() == MAP_POINTS * MAP_POINTS));
+    }
+
+    /// An analysis saved by 0.2.0, which had no Rabi maps, still loads.
+    #[test]
+    fn an_analysis_without_rabi_maps_still_loads() {
+        let cfg = single();
+        let p = Problem::build_with_seed(&cfg, 3).unwrap();
+        let a = analyse(&cfg, &result_for(p.x0.clone())).unwrap();
+        assert!(a.rabi_maps.is_empty());
+        let mut json = serde_json::to_value(&a).unwrap();
+        json.as_object_mut().unwrap().remove("rabi_maps").unwrap();
+        assert_eq!(serde_json::from_value::<Analysis>(json).unwrap(), a);
     }
 
     /// The middle of the map is the configured offset at the maximum Rabi frequency: where the mean dynamics end.
