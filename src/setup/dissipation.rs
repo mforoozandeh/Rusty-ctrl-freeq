@@ -102,8 +102,8 @@ mod tests {
         let d = rho.rows;
         let map = crate::linalg::expm(&liouvillian(h, collapse).scale_re(total)).unwrap();
         let mut out = CMat::<f64>::zeros(d, d);
-        for to in 0..d * d {
-            out.data[to] = (0..d * d).fold(C::new(0.0, 0.0), |acc, from| acc + map.get(to, from) * rho.data[from]);
+        for (to, v) in out.data.iter_mut().enumerate() {
+            *v = (0..d * d).fold(C::new(0.0, 0.0), |acc, from| acc + map.get(to, from) * rho.data[from]);
         }
         out
     }
